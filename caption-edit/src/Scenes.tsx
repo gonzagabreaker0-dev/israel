@@ -181,14 +181,16 @@ const Pair: React.FC<{s: Scene}> = ({s}) => {
 export const SceneView: React.FC<{s: Scene}> = ({s}) => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig();
   const t0 = s.start * fps, t1 = s.end * fps;
-  const op = Math.min(interpolate(frame, [t0, t0 + 5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(frame, [t1 - 4, t1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
-  const settle = interpolate(frame, [t0, t0 + 8], [1, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const op = Math.min(interpolate(frame, [t0, t0 + 5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(frame, [t1 - 7, t1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const settle = 1;
+  const flash = interpolate(frame, [t0, t0 + 8], [0.9, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const tp = Math.max(0, Math.floor((frame - t0 - 2) / 1.6));
   const title = s.title.slice(0, tp);
   return (
     <AbsoluteFill style={{opacity: op, transform: `scale(${settle})`}}>
       <Background bg={s.bg} />
       <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: fg(s.bg)}}>{title}</div>
+      <AbsoluteFill style={{background: '#fff', opacity: flash, pointerEvents: 'none'}} />
       {s.kind === 'nodes' && <Nodes s={s} />}
       {s.kind === 'cards' && <Cards s={s} />}
       {s.kind === 'bars' && <Bars s={s} />}
