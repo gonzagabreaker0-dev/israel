@@ -12,6 +12,8 @@ import w6 from './words/v6.json';
 import {icons6, KEYS6} from './scenes/v6';
 import w7 from './words/v7.json';
 import {scenes7, BOX7} from './scenes/v7';
+import w8 from './words/v8.json';
+import {scenes8, BOX8, KEYS8} from './scenes/v8';
 const KEYS7 = ['testosterone','important','women','men','death','alzheimer\'s','dementia','heart','attacks','strokes','fractures','prostate','cancer','checked','free','estrogen','protein','study','studies','seven','prevented','dilates','arteries','stress','smoke','alcohol','diabetes','overweight','inflammation','homocysteine','hormone','fda','suicidal','normal','amazing','energy','pain','happiest','dose','absorbed','metabolized','level','share'];
 import w5 from './words/v5.json';
 import {scenes5, hook5} from './scenes/v5';
@@ -36,5 +38,7 @@ export const Root: React.FC = () => (
       defaultProps={{file: 'v6.mp4', person: 'person6.webm', words: w6, dur: 66.025, icons: [] /* icons6 disabled: user preferred captions only */, keys: KEYS6, hook: {start: 0.3, end: 3.0, lines: ['Do you use', 'Hormetic Therapy?']}, cta: true}} />
     <Composition id="v7" component={EditPro as any} durationInFrames={3910} fps={FPS} width={1080} height={1920}
       defaultProps={{file: 'v7.mp4', person: 'person6.webm', words: w7, dur: 130.308, icons: [], keys: KEYS7, scenes: scenes7, box: BOX7}} />
+    <Composition id="v8" component={EditPro as any} durationInFrames={1699} fps={FPS} width={1080} height={1920}
+      defaultProps={{file: 'v8.mp4', person: 'person6.webm', words: w8, dur: 56.62, icons: [], keys: KEYS8, scenes: scenes8, box: BOX8}} />
   </>
 );
