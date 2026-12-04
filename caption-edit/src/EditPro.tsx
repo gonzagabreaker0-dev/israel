@@ -7,7 +7,7 @@ import {Hook, CtaPill, SceneView} from './Scenes';
 import type {Scene} from './Scenes';
 
 type W = {w: string; s: number; e: number};
-type Props = {file: string; person: string; words: W[]; dur: number; icons: IconCue[]; keys: string[]; hook?: {start: number; end: number; lines: [string, string]}; cta?: boolean; scenes?: Scene[]; box?: string[]};
+type Props = {file: string; person: string; words: W[]; dur: number; icons: IconCue[]; keys: string[]; hook?: {start: number; end: number; lines: [string, string]}; cta?: boolean; ctaAt?: number; ctaTitle?: string; ctaSub?: string; scenes?: Scene[]; box?: string[]};
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 const YEL = '#FFD400';
 
@@ -58,7 +58,7 @@ const IconBehind: React.FC<{cue: IconCue}> = ({cue}) => {
   );
 };
 
-export const EditPro: React.FC<Props> = ({file, person, words, dur, icons, keys, hook, cta, scenes = [], box = []}) => {
+export const EditPro: React.FC<Props> = ({file, person, words, dur, icons, keys, hook, cta, ctaAt, ctaTitle, ctaSub, scenes = [], box = []}) => {
   const frame = useCurrentFrame(); const {fps, durationInFrames} = useVideoConfig(); const t = frame / fps;
   const chunks = useMemo(() => build(words, new Set(keys)), [words, keys]);
   let idx = -1; for (let i = 0; i < chunks.length; i++) if (chunks[i].start <= t + 0.02) idx = i;
@@ -106,7 +106,7 @@ export const EditPro: React.FC<Props> = ({file, person, words, dur, icons, keys,
           </div>
         </div>
       )}
-      {cta && t >= dur - 5.3 && <CtaPill start={dur - 5.3} />}
+      {cta && t >= (ctaAt ?? dur - 5.3) && <CtaPill start={ctaAt ?? dur - 5.3} title={ctaTitle} sub={ctaSub} />}
     </AbsoluteFill>
   );
 };

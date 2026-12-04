@@ -218,15 +218,15 @@ export const Hook: React.FC<{start: number; end: number; lines: [string, string]
   );
 };
 
-export const CtaPill: React.FC<{start: number}> = ({start}) => {
+export const CtaPill: React.FC<{start: number; title?: string; sub?: string}> = ({start, title = 'FREE CONSULT', sub = 'LINK BELOW ↓'}) => {
   const sp = useSp(start * 30, {damping: 13, stiffness: 150, mass: 0.7});
   return (
     <div style={{position: 'absolute', left: 250, top: 1590, transform: `scale(${sp})`, transformOrigin: '50% 50%', opacity: sp}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 22, background: '#fff', borderRadius: 999, padding: '20px 44px 20px 24px', boxShadow: '0 10px 30px rgba(0,0,0,.4)'}}>
         <div style={{width: 84, height: 84, borderRadius: 42, background: '#e8392f', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><L.Phone size={44} color="#fff" fill="#fff" /></div>
         <div style={{fontFamily: 'Poppins', fontWeight: 800, color: '#111', lineHeight: 1.05}}>
-          <div style={{fontSize: 46}}>FREE CONSULT</div>
-          <div style={{fontSize: 30, color: '#e8392f'}}>LINK BELOW ↓</div>
+          <div style={{fontSize: 46}}>{title}</div>
+          <div style={{fontSize: 30, color: '#e8392f'}}>{sub}</div>
         </div>
       </div>
     </div>
