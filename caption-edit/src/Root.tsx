@@ -20,6 +20,8 @@ import w10 from './words/v10.json';
 import {scenes10, BOX10, KEYS10} from './scenes/v10';
 import w11 from './words/v11.json';
 import {scenes11, BOX11, KEYS11} from './scenes/v11';
+import w12 from './words/v12.json';
+import {scenes12, BOX12, KEYS12} from './scenes/v12';
 const KEYS7 = ['testosterone','important','women','men','death','alzheimer\'s','dementia','heart','attacks','strokes','fractures','prostate','cancer','checked','free','estrogen','protein','study','studies','seven','prevented','dilates','arteries','stress','smoke','alcohol','diabetes','overweight','inflammation','homocysteine','hormone','fda','suicidal','normal','amazing','energy','pain','happiest','dose','absorbed','metabolized','level','share'];
 import w5 from './words/v5.json';
 import {scenes5, hook5} from './scenes/v5';
@@ -52,5 +54,7 @@ export const Root: React.FC = () => (
       defaultProps={{file: 'v10.mp4', person: 'person6.webm', words: w10, dur: 119.193, icons: [], keys: KEYS10, scenes: scenes10, box: BOX10, cta: true, ctaAt: 108.9, ctaTitle: 'BOOK A CALL', ctaSub: 'LINK BELOW ↓'}} />
     <Composition id="v11" component={EditPro as any} durationInFrames={1486} fps={FPS} width={1080} height={1920}
       defaultProps={{file: 'v11.mp4', person: 'person6.webm', words: w11, dur: 49.527, icons: [], keys: KEYS11, scenes: scenes11, box: BOX11}} />
+    <Composition id="v12" component={EditPro as any} durationInFrames={3111} fps={FPS} width={1080} height={1920}
+      defaultProps={{file: 'v12.mp4', person: 'person6.webm', words: w12, dur: 103.677, icons: [], keys: KEYS12, scenes: scenes12, box: BOX12, cta: true, ctaAt: 88.9, ctaTitle: 'CALL TODAY', ctaSub: '502-785-7480'}} />
   </>
 );
